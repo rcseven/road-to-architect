@@ -1,0 +1,45 @@
+{
+	"track": 11,
+	"name": "Node.js and TypeScript in depth",
+	"sitting": 1,
+	"startedOn": "2026-12-24",
+	"status": "finished",
+	"rules": "One question at a time, easy to hard. Ends after two misses in a row, or after about 8 questions. No hints. Verdicts are added when the track ends.",
+	"items": [
+		{
+			"n": 1,
+			"kind": "predict the output",
+			"question": "console.log('A'); setTimeout(() => console.log('B'), 0); Promise.resolve().then(() => console.log('C')); console.log('D'); In what order do the letters print, and why that order?",
+			"answer": "1. A 2. C 3. D 4. B",
+			"notes": "Order wrong: D prints before C. Correct that B is last. No reason given. The student was told this result on 2026-12-24, during a pause.",
+			"verdict": "miss",
+			"points": 0
+		},
+		{
+			"n": 2,
+			"kind": "predict the output",
+			"question": "function makeCounter() { let count = 0; return () => ++count; } const a = makeCounter(); const b = makeCounter(); a(); a(); console.log(a(), b()); (1) What does this print? (2) makeCounter has already finished by the time you call a(). Why is count still there?",
+			"answer": "1 2",
+			"notes": "Correct output is 3 1. Part 2 was not answered.",
+			"verdict": "miss",
+			"points": 0
+		}
+	],
+	"endedBecause": "Two misses in a row",
+	"result": {
+		"score": "0 of 4 points",
+		"level": 0,
+		"startAt": "Fundamentals, from the first topic. Nothing skipped.",
+		"gaps": [
+			"Order of normal code, promise callbacks and timers",
+			"Closures: each call gets its own variables, and they stay alive while a function still uses them"
+		],
+		"notReached": [
+			"TypeScript",
+			"Promises and async errors",
+			"ESM and CommonJS",
+			"npm and lockfiles",
+			"Everything at intermediate level"
+		]
+	}
+}

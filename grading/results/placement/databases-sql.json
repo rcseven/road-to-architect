@@ -1,0 +1,105 @@
+{
+	"track": 12,
+	"name": "Databases and SQL",
+	"sitting": 2,
+	"startedOn": "2026-12-25",
+	"status": "finished",
+	"rules": "One question at a time, easy to hard. Ends after two misses in a row, or after about 8 questions. No hints. Verdicts are added when the track ends.",
+	"items": [
+		{
+			"n": 1,
+			"kind": "MongoDB schema design",
+			"question": "A small clinic wants a booking app. It has doctors, patients and appointments. Two screens are used most: a doctor sees today's appointments with each patient's name, and a patient sees their own upcoming appointments. (1) Which collections would you create, and which fields would each one have? Say what you embed and what you reference. (2) Which indexes would you add for those two screens?",
+			"answer": "1.\ndoctors: name, specialty, availability\npatients: name, age, gender, health_records, appointment_history\nappointments: patient_id, doctor_id, date, time, description\n\n2.\nappointments.index({ date: -1, time: -1});\nappointments.index({ doctor_id: 1});\nappointments.index({ patient_id: 1});",
+			"notes": "Separate appointments with references are right. Missing: what is embedded, how the doctor screen gets the patient name, a status field, one start time instead of date plus time. Three separate indexes instead of doctor + date combined.",
+			"points": 1,
+			"verdict": "partial"
+		},
+		{
+			"n": 2,
+			"kind": "follow-up on the design in question 1",
+			"question": "Your design has an appointments collection, and also appointment_history inside each patient. A doctor corrects the description of last week's appointment. (1) What do you keep in appointment_history, and which documents does your app have to change? (2) The server crashes after the first change. What is wrong with the data now, and how would you prevent that?",
+			"answer": "1. appointment_history is an array of appointments made by the patient/doctor. the doctor should have also that. I think this field is redundant since we can query in the appointments collection the records of patient/doctor history. 2. i dont know.",
+			"notes": "Spotted that appointment_history is redundant. Did not know what a crash between two writes does or how to prevent it.",
+			"points": 1,
+			"verdict": "partial"
+		},
+		{
+			"n": 3,
+			"kind": "write SQL",
+			"question": "PostgreSQL tables: patients(id, name, birth_date) and appointments(id, patient_id, doctor_id, starts_at, status). (1) Write a query that lists the names of all patients born after 1 January 2000, sorted by name. (2) Write a query that lists the start time and the patient name of every appointment for doctor 5.",
+			"answer": "1. and 2. i dont know the how to query in sql.",
+			"notes": "Has never written SQL.",
+			"points": 0,
+			"verdict": "miss"
+		},
+		{
+			"n": 4,
+			"kind": "relational design, no SQL needed",
+			"question": "A clinic keeps everything in one table with the columns appointment, patient, phone, doctor, specialty. Rows: (1, Ana Cruz, 555-0101, Dr. Lim, Heart), (2, Ana Cruz, 555-0101, Dr. Tan, Skin), (3, Ben Reyes, 555-0102, Dr. Lim, Heart). (1) Ana gets a new phone number. What can go wrong? (2) How would you split this into several tables? List each table with its columns, and say how the tables connect.",
+			"answer": "1. the system must change 2 records or rows in order to update anna's phone number 2. appointment, doctor specialty / patient, phone",
+			"notes": "Part 1: saw that two rows must change, not that they can end up different. Part 2: split out patients, but left doctors repeated and gave no keys or links.",
+			"points": 1,
+			"verdict": "partial"
+		},
+		{
+			"n": 5,
+			"kind": "compare MongoDB and PostgreSQL",
+			"question": "In your MongoDB design, each appointment holds a patient_id. (1) What does MongoDB do when you delete a patient who still has appointments? (2) In PostgreSQL, patient_id can be a foreign key. What does a foreign key do, and what happens when you try to delete that patient?",
+			"answer": "1. it will be orphaned... so you need to trap or add logic in the code for it. 2. same in mongodb it will be orphaned",
+			"notes": "MongoDB part right. Thought PostgreSQL also leaves orphans. A foreign key refuses the delete by default.",
+			"points": 1,
+			"verdict": "partial"
+		},
+		{
+			"n": 6,
+			"kind": "indexes",
+			"question": "Your MongoDB appointments collection now has 5 million documents. The doctor's screen runs: find({ doctor_id: 5, date: today }).sort({ time: 1 }). You have one index on { date: -1, time: -1 }, one on { doctor_id: 1 } and one on { patient_id: 1 }. (1) What does MongoDB do with these indexes to answer the query? (2) If you could create one index just for this query, what would it be, and why in that field order?",
+			"answer": "1. it first load or query the data in that order of my index and then it query finds it. 2. { date: -1, time: -1 } since a doctor and patient will always be default to get the current appointment for today or for future",
+			"notes": "Did not know that one index is normally chosen and the rest is filtered. Chose date and time, not doctor, date, time.",
+			"points": 0,
+			"verdict": "miss"
+		},
+		{
+			"n": 7,
+			"kind": "what can go wrong",
+			"question": "Two patients open the booking page. Both see that 10:00 with Dr. Lim is free, and both tap Book in the same second. Your code first runs a find to check that the slot is free, and then an insert. (1) What can happen? (2) How could the database itself make sure that only one booking succeeds?",
+			"answer": "1. worst case it will create a double booking... but unlikely since js node is single threaded this will be treated like a line even though they book at the same time. 2. i dont know. my guess is to index it to be unique in combination",
+			"notes": "Named double booking, but thinks Node being single-threaded makes it unlikely. Guessed a combined unique index, which is right.",
+			"points": 1.5,
+			"verdict": "pass"
+		},
+		{
+			"n": 8,
+			"kind": "choose and defend",
+			"question": "You start the clinic booking app again from zero. (1) Would you choose MongoDB or PostgreSQL? Give two different reasons that come from this app. (2) Name one kind of project where you would choose the other one, and say why.",
+			"answer": "I would choose mongodb since i am based since i have worked on it and i have never ever tried sql or postgresql like ever. My understanding is that if it is just prototyping and small relation data go for document db not relational db. 2. Many relationship like school system or networking platform. The possbile of many columns or fields of each table? this is just a guess",
+			"notes": "Honest about bias. Reason 1 is experience, not the app. Many relationships is a good reason for PostgreSQL, many columns is not.",
+			"points": 1.5,
+			"verdict": "pass"
+		}
+	],
+	"endedBecause": "All 8 questions asked",
+	"result": {
+		"score": "7 of 16 points",
+		"level": 0,
+		"startAt": "SQL and relational design from zero. Nothing skipped.",
+		"strengths": [
+			"References between collections",
+			"Notices redundant data",
+			"Guessed a combined unique index"
+		],
+		"gaps": [
+			"All SQL syntax",
+			"Foreign keys and letting the database protect the data",
+			"Combined indexes and field order",
+			"Timing: two requests or a crash between two writes",
+			"Splitting tables and linking them with keys"
+		],
+		"habitsToCorrect": [
+			"One index per field",
+			"Leaving rules to application code",
+			"Trusting single-threaded Node to prevent races"
+		]
+	}
+}

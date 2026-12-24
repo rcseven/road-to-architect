@@ -1,0 +1,108 @@
+{
+	"track": 3,
+	"name": "System design",
+	"sitting": 1,
+	"startedOn": "2026-12-24",
+	"status": "finished",
+	"rules": "One question at a time, easy to hard. Ends after two misses in a row, or after about 8 questions. No hints. Verdicts are added when the track ends.",
+	"items": [
+		{
+			"n": 1,
+			"kind": "what is wrong here",
+			"question": "An Express endpoint creates an order, charges the customer's card, and sends a confirmation email, all before it answers the request. Some days the email provider takes 20 seconds to respond. (1) What does the customer experience on those days? (2) What would you change?",
+			"answer": "1. long request since the endpoint is doing to much 2. separate the functions or create a dedicated endpoint for each use cases",
+			"notes": "Part 1 right. Part 2: splitting functions or endpoints does not shorten the wait. The email should be sent in the background after the customer gets an answer.",
+			"verdict": "partial",
+			"points": 1
+		},
+		{
+			"n": 2,
+			"kind": "trade-off",
+			"question": "Three developers are building a booking app for small clinics. They expect about 200 users in the first year. One of them wants to split it into six microservices, each with its own database. (1) Would you go with that design, or something else? (2) Give two reasons that come from this situation.",
+			"answer": "1. no. i would go for monolithic approach since 200 users are still manageable by 1 system 2. it is not advisable to scale in the early stages since it has only 200 users to maintain",
+			"notes": "Right choice. Both reasons were the same one, few users. Team size and separate databases were not mentioned.",
+			"verdict": "pass",
+			"points": 1.5
+		},
+		{
+			"n": 3,
+			"kind": "what can go wrong",
+			"question": "A customer on a slow connection taps Pay twice. Your API receives two identical payment requests, one second apart. (1) What can go wrong? (2) How would you make sure the customer is charged only once, even if the second request comes from a retry and not from the button?",
+			"answer": "1. it double charges the transaction 2. check the transaction id and check if it has already been processed",
+			"notes": "Part 1 right. Part 2 has the right idea, but not where the ID comes from. If each retry gets a new ID, the check never matches.",
+			"verdict": "pass",
+			"points": 1.5
+		},
+		{
+			"n": 4,
+			"kind": "follow-up on the design in question 3",
+			"question": "Your design checks whether the transaction ID has already been processed. The second request arrives while the first one is still waiting for the card company to answer. (1) What does your check find, and what happens next? (2) How would you change the design so that this case is safe too?",
+			"answer": "1. the check finds that this is a duplicate and ignore the latter since it will double charge if it is not flagged 2. the button should have a loading state or a state theat should be disabled if it has fired a transaction. So for me, check wether it has sended a transaction and if yes, disable the button. On the api level to further trap this scenerio we should track the process_id or transaction_id check if it is existed and have called to the 3rd party service or the card company. So in summary for the api it should track the processes and record it for safe keeping",
+			"notes": "Part 1 wrong: the original check finds nothing processed yet, so the second charge goes through. Part 2 right: record that the call to the card company has started.",
+			"verdict": "partial",
+			"points": 1
+		},
+		{
+			"n": 5,
+			"kind": "estimate",
+			"question": "An app has 50,000 users a day. Each one makes about 40 requests a day, and most of them use it in the evening. (1) About how many requests per second is that on average? Show your calculation. (2) What number would you plan the system for, and why? Calculator allowed.",
+			"answer": "1. (50,000 users/40 requests * each request takes ~1 sec) ->  50,000/40 user/request * 1 request/second = ~1250 user per second 2. honestly i dont know the benchmark for this or estimates since i have no idea the vm specs what's the cpu, ram, or best ratio in numbers for a production system should be",
+			"notes": "Divided instead of multiplying, and did not divide by the seconds in a day. Correct: 2,000,000 a day / 86,400 = about 23 a second. Part 2: did not know.",
+			"verdict": "miss",
+			"points": 0
+		},
+		{
+			"n": 6,
+			"kind": "debug and trade-off",
+			"question": "A product page was slow, so a teammate stored the product data in Redis for one hour. Today a shop owner lowers a price, but customers still see the old one. (1) Why does this happen? (2) Give one way to fix it, and one downside of your fix.",
+			"answer": "1. because of the caching in redis. since the cached data are not fresh and it will only update for the next hour of the set time to get the new data 2. if there's a change in the product data it should automatically refresh redis cache and get the new updated data. downside is that everytime user updates the data it will recache redis. This will be a nightmare if multiple users update their data simultanusly",
+			"notes": "Both parts right.",
+			"verdict": "pass",
+			"points": 2
+		},
+		{
+			"n": 7,
+			"kind": "design inside one app",
+			"question": "You built the clinic booking app as one app, as you suggested. The booking code reads and updates the billing collection directly. Months later, someone renames a field in billing. (1) What happens to booking, and when would you find out? (2) How would you organise the two parts so that a change like this is safe?",
+			"answer": "1. the renamed field will not read nor update on the system since it is renamed. we will find out when the field has null or nil displayed in the app 2. if the field name is renamed, the code in the should have a fallback on the last named field",
+			"notes": "Part 1 right. Part 2: a fallback treats one rename. Booking should go through functions that billing owns, not its collection.",
+			"verdict": "partial",
+			"points": 1
+		},
+		{
+			"n": 8,
+			"kind": "how it fails",
+			"question": "Confirmation emails now go through a queue, and a separate background worker sends them. The worker sends one email, then crashes before it marks the job as done. (1) What happens when the worker starts again? (2) That may be acceptable for an email. What would you do differently if the job charged a card?",
+			"answer": "1. the queue will start where it left off and will send the next email queued 2. check if the last process is successful and mark it as done so it wont duplicate the process",
+			"notes": "Part 1 wrong: the job was never marked as done, so the same email is sent again. Part 2 has the right idea, but not how to find out whether the card was charged.",
+			"verdict": "partial",
+			"points": 0.5
+		}
+	],
+	"endedBecause": "All 8 questions asked",
+	"result": {
+		"score": "8.5 of 16 points",
+		"level": "1 for caching basics, 0 for everything else",
+		"startAt": "Fundamentals. Caching can go straight to its lab later.",
+		"strengths": [
+			"Sees the effect on the customer",
+			"Prefers the simple design",
+			"Caching basics"
+		],
+		"gaps": [
+			"Timing: what happens while something is still running, or after a crash",
+			"Moving slow work out of the request",
+			"Estimating load",
+			"Keeping modules apart: who owns which data"
+		],
+		"notReached": [
+			"API design",
+			"Authentication",
+			"SOLID",
+			"Choosing a database",
+			"Replication",
+			"SLOs",
+			"Large systems"
+		]
+	}
+}

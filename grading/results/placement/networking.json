@@ -1,0 +1,102 @@
+{
+	"track": 2,
+	"name": "Networking",
+	"sitting": 2,
+	"startedOn": "2026-12-25",
+	"status": "finished",
+	"rules": "One question at a time, easy to hard. Ends after two misses in a row, or after about 8 questions. No hints. Verdicts are added when the track ends.",
+	"items": [
+		{
+			"n": 1,
+			"kind": "explain the steps",
+			"question": "You type https://example.com/products in your browser and press Enter. List, in order, what has to happen until the server receives your request. For each step, say in a few words what it is for.",
+			"answer": "1. it goes to DNS server to check wether the domain is in its directory 2. gets the ip_address 3. go to that address",
+			"notes": "DNS and the IP address are right. No TCP connection, TLS or HTTP request.",
+			"points": 1,
+			"verdict": "partial"
+		},
+		{
+			"n": 2,
+			"kind": "debug",
+			"question": "Your React app runs at http://localhost:3000 and calls your API at http://localhost:4000. The browser shows a CORS error, but the same request works in Postman. (1) Why does it work in Postman but not in the browser? (2) Where do you fix it, and what do you change?",
+			"answer": "1. because the browser wont allow bc of cors error. for the reason that it is a browser feature security. 2. enable cors for that ip_address or port",
+			"notes": "Knows the browser enforces it. Did not say the fix goes in the API, or that it allows an origin.",
+			"points": 1.5,
+			"verdict": "pass"
+		},
+		{
+			"n": 3,
+			"kind": "debug",
+			"question": "Your API runs on your Mac at http://localhost:4000. Your phone is on the same Wi-Fi, but it cannot open http://localhost:4000. (1) Why not? (2) What address would you use on the phone, and what else has to be true on the Mac for it to work?",
+			"answer": "1. localhost is not equal the ip_adress of your wifi network 2. you should use the wifi network address your phone and mac shares",
+			"notes": "Knows localhost is the wrong address, not that it means the phone itself. Thinks the devices share one address. Did not mention listening on the network or the firewall.",
+			"points": 1,
+			"verdict": "partial"
+		},
+		{
+			"n": 4,
+			"kind": "compare",
+			"question": "Your API uses TCP. Many live camera streams use UDP. (1) What does TCP do for you that UDP does not? (2) Why might a live camera stream still prefer UDP, and what does the viewer notice when something goes wrong?",
+			"answer": "1. tcp is secure but slow and udp is fast but not secure and not reliable. 2. because it is fast. it just crashes (just a guess)",
+			"notes": "Says TCP is secure, which is wrong. Knows UDP is fast and not reliable. Guessed a crash instead of glitches or missing frames.",
+			"points": 1,
+			"verdict": "partial"
+		},
+		{
+			"n": 5,
+			"kind": "what can they see",
+			"question": "You log in to https://mybank.example on a cafe Wi-Fi. Someone on the same network records all the traffic. (1) What can they see, and what can they not see? (2) Your browser also checks the site's certificate. What does the certificate prove?",
+			"answer": "1. packets... but they cant see the data since it is encrypted 2. that you are in a secure website",
+			"notes": "Knows the content is encrypted. Did not say the visited site is still visible. Thinks a certificate proves a site is secure, not that the server owns the domain.",
+			"points": 0.5,
+			"verdict": "partial"
+		},
+		{
+			"n": 6,
+			"kind": "debug",
+			"question": "Your Node API runs behind Nginx. In the morning users get 502 errors, and in the evening they get 504 errors. (1) What does each of the two codes tell you about what is happening between Nginx and your API? (2) Where would you look first for each one?",
+			"answer": "1. 502 bad gateway it doesnt connect to the api or the api crashed. 504 is just slow and dropped the connection 2. check the nginx config, then api if it is running or not",
+			"notes": "Both codes right. Gave one place to look, not one for each code.",
+			"points": 1.5,
+			"verdict": "pass"
+		},
+		{
+			"n": 7,
+			"kind": "debug",
+			"question": "You run three copies of your API behind a load balancer. Each copy keeps login sessions in its own memory. Users log in fine, but a moment later some of them are logged out at random. (1) Why does this happen? (2) Give two different ways to fix it.",
+			"answer": "1. memory overload or memory crashed 2. increase memory size hardware. dont store in memory or make it efficient",
+			"notes": "Blamed memory. Missed that the next request can reach another copy. \"Do not store in memory\" is the right direction.",
+			"points": 0.5,
+			"verdict": "partial"
+		},
+		{
+			"n": 8,
+			"kind": "choose and defend",
+			"question": "You build a dashboard that shows hazard alerts from cameras the moment they happen. The browser only receives alerts and never sends anything back. (1) Would you use polling, server-sent events or WebSocket? Say why. (2) The dashboard loses its Wi-Fi for 30 seconds. What happens to the alerts sent in that time, and how would you make sure nobody misses one?",
+			"answer": "1. i will use polling since it only gets or reads the alert... doesnt require to respond to it just read it. 2. the alert will be failed so to prevent that it will retry the alerts that are failed so that it will in sync",
+			"notes": "Right that two-way traffic is not needed, but polling adds delay. Right that missed alerts must be sent again, without saying how to know which ones.",
+			"points": 1,
+			"verdict": "partial"
+		}
+	],
+	"endedBecause": "All 8 questions asked",
+	"result": {
+		"score": "8 of 16 points",
+		"level": 0,
+		"startAt": "First topic, in Term 3. Nothing skipped.",
+		"strengths": [
+			"Things met at work: CORS, 502 and 504"
+		],
+		"gaps": [
+			"What happens after DNS: TCP, TLS, HTTP",
+			"What TCP does and does not do",
+			"What a certificate proves",
+			"Several copies behind a load balancer",
+			"Local addresses"
+		],
+		"fixEarlyForSecurityLead": [
+			"TCP does not encrypt anything",
+			"A certificate does not make a site safe"
+		]
+	}
+}
