@@ -1,0 +1,107 @@
+#!/bin/sh
+# The practice PostgreSQL of the SQL track. It's a throwaway: "reset" makes it empty again in a few seconds.
+# Only this Mac can reach it. The password is no secret, because there is nothing but practice data in it.
+set -eu
+NAME=study-postgres
+IMAGE=postgres:19-alpine
+PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin"
+
+say() { printf '%s\n' "$*"; }
+fail() {
+	say "$*" >&2
+	exit 1
+}
+state() {
+	found=$(docker container inspect -f '{{.State.Status}}' "$NAME" 2>/dev/null) || found=none
+	say "$found"
+}
+
+create() {
+	docker run -d --name "$NAME" --memory 1g --shm-size 128m -p 127.0.0.1:5433:5432 \
+		-e POSTGRES_USER=student -e POSTGRES_PASSWORD=student -e POSTGRES_DB=practice "$IMAGE" >/dev/null
+}
+
+# While it is being set up, PostgreSQL answers only on its socket. The real one also answers on TCP
+wait_until_ready() {
+	tries=0
+	until docker exec "$NAME" pg_isready -q -h 127.0.0.1 -U student -d practice 2>/dev/null; do
+		tries=$((tries + 1))
+		[ "$tries" -lt 150 ] || fail "PostgreSQL does not answer. Look at: docker logs $NAME"
+		sleep 0.2
+	done
+}
+
+need() {
+	case "$(state)" in
+		running) ;;
+		none) create ;;
+		*) docker start "$NAME" >/dev/null ;;
+	esac
+	wait_until_ready
+}
+
+query() {
+	database=$1
+	shift
+	docker exec -i "$NAME" psql -X -U student -v ON_ERROR_STOP=1 "$database" "$@"
+}
+
+command -v docker >/dev/null || fail 'Docker is not installed'
+docker version >/dev/null 2>&1 || fail 'Docker is not running. Open Docker Desktop and try again'
+
+case "${1:-help}" in
+	start)
+		need
+		say 'PostgreSQL is ready: postgresql://student:student@localhost:5433/practice'
+		;;
+	stop)
+		[ "$(state)" != none ] || fail 'There is no practice PostgreSQL yet'
+		docker stop -t 10 "$NAME" >/dev/null
+		say 'PostgreSQL is stopped. Your tables are still there'
+		;;
+	reset)
+		[ "$(state)" = none ] || docker rm -f -v "$NAME" >/dev/null
+		create
+		wait_until_ready
+		say 'PostgreSQL is empty again'
+		;;
+	psql)
+		shift
+		need
+		if [ -t 0 ] && [ $# -eq 0 ]; then
+			exec docker exec -it "$NAME" psql -U student practice
+		fi
+		query practice "$@"
+		;;
+	run)
+		[ -f "${2:-}" ] || fail 'Name an SQL file: labs/sql/db run file.sql'
+		need
+		query practice < "$2"
+		;;
+	try)
+		shift
+		[ $# -gt 0 ] || fail 'Name one or more SQL files: labs/sql/db try file.sql'
+		for file in "$@"; do [ -f "$file" ] || fail "There is no file $file"; done
+		need
+		empty="try_$$"
+		docker exec "$NAME" createdb -U student "$empty"
+		trap 'docker exec "$NAME" dropdb -U student --force "$empty"' EXIT
+		for file in "$@"; do query "$empty" -q < "$file"; done
+		;;
+	status)
+		say "PostgreSQL: $(state)"
+		;;
+	*)
+		cat <<'TEXT'
+The practice PostgreSQL. Run these in the course folder:
+
+  labs/sql/db start            start it, or make it the first time
+  labs/sql/db psql             type SQL. Leave with \q
+  labs/sql/db run file.sql     run a file in your practice database
+  labs/sql/db try a.sql b.sql  run files in a new empty database that is removed afterwards
+  labs/sql/db stop             stop it and keep your tables
+  labs/sql/db reset            delete everything in it and start empty
+  labs/sql/db status           is it running?
+TEXT
+		;;
+esac

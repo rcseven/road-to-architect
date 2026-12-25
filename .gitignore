@@ -1,0 +1,11 @@
+# The app has its own repository
+campus/
+# Answer keys: you would see them when you commit. The database backup keeps a copy
+grading/sealed/
+# Downloads, live data and backups
+tools/
+data/
+backups/
+.env
+node_modules/
+.DS_Store

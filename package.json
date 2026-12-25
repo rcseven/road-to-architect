@@ -1,0 +1,5 @@
+{
+	"private": true,
+	"description": "No packages here. This only makes every .ts and .js file of the course an ES module, so the same code prints the same order everywhere",
+	"type": "module"
+}

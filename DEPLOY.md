@@ -2,7 +2,9 @@
 
 Keep this file in the course folder, next to COURSE_PROMPT.md.
 
-**What was tested:** the backup, restore and move commands were run with MongoDB 8.0 on sample data, and every collection matched afterwards. The hosting steps follow the providers' documentation as of 23 December 2026. They have not been run with this app, because Claude Code still has to build it. Check prices and screens again on the day you deploy.
+**What was tested:** the backup, restore and move commands were run with MongoDB 8.0 on sample data, and every collection matched afterwards. The hosting steps follow the providers' documentation as of 23 December 2026. They have not been run with this app. Check prices and screens again on the day you deploy.
+
+**Corrected on 25 December 2026,** after the app was built: the study database has its own port and folder, MongoDB comes from the official download, and every command starts with `./study`. Parts 2 and 3 wait until the cloud is no longer parked and the login is built. Until then, the app refuses to start in cloud mode.
 
 ## The plan
 
@@ -41,56 +43,43 @@ Cloudflare R2 stores files only. It can't run the app or the database, but it ca
 
 ### 1.1 Install MongoDB
 
-Check first whether you already use MongoDB for work:
+The study database is a second MongoDB on this Mac, with its own port (27027) and its own folder. The one for work runs in Docker on port 27017. Leave it alone. To see every MongoDB you have:
 
 ```bash
+PATH="$PATH:/Applications/Docker.app/Contents/Resources/bin" docker ps --format '{{.Names}}  {{.Image}}  {{.Ports}}' | grep -i mongo
 brew services list | grep -i mongodb
 ```
 
-If something is listed, don't change it. Ask Claude Code to set up a second one with its own port (27027) and data folder. Otherwise:
+The study database doesn't come from Homebrew, because Homebrew refuses to install anything until the Command Line Tools are updated for this macOS. The official download needs no installation and changes nothing outside this folder:
 
 ```bash
-brew tap mongodb/brew
-brew install mongodb-community@8.0
+mkdir -p tools && cd tools
+curl -fO https://fastdl.mongodb.org/osx/mongodb-macos-arm64-8.0.40.tgz
+curl -fO https://fastdl.mongodb.org/tools/db/mongodb-database-tools-macos-arm64-100.16.1.zip
+
+# The first file must match the checksum that MongoDB publishes
+curl -fsS https://fastdl.mongodb.org/osx/mongodb-macos-arm64-8.0.40.tgz.sha256 | shasum -a 256 -c
+
+tar -xzf mongodb-macos-arm64-8.0.40.tgz && mv mongodb-macos-aarch64--8.0.40 mongodb-8.0
+unzip -q mongodb-database-tools-macos-arm64-100.16.1.zip && mv mongodb-database-tools-macos-arm64-100.16.1 mongodb-tools
+rm mongodb-*.tgz mongodb-*.zip
+cd ..
 ```
 
-Put this in `/opt/homebrew/etc/mongod.conf`:
-
-```yaml
-systemLog:
-    destination: file
-    path: /opt/homebrew/var/log/mongodb/mongo.log
-    logAppend: true
-storage:
-    dbPath: /opt/homebrew/var/mongodb
-    wiredTiger:
-        engineConfig:
-            cacheSizeGB: 0.25
-net:
-    bindIp: 127.0.0.1
-replication:
-    replSetName: rs0
-```
-
-The small cache keeps your 18 GB of memory free for labs. The replica set is needed for transactions.
+Then start it:
 
 ```bash
-brew services start mongodb-community@8.0
-mongosh --eval 'rs.initiate({_id: "rs0", members: [{_id: 0, host: "127.0.0.1:27017"}]})'
+./study db start
 ```
 
-If your Mac can't find `mongodump`, add the 8.0 folder to your path and open a new terminal:
-
-```bash
-echo 'export PATH="/opt/homebrew/opt/mongodb-community@8.0/bin:$PATH"' >> ~/.zshrc
-```
+The first start writes data/mongod.conf, creates the data folder and turns on the replica set, which transactions need. The database uses a small cache of 256 MB, so your 18 GB of memory stays free for labs, and only this Mac can reach it.
 
 ### 1.2 Settings
 
 `campus/.env`, which must never go into git:
 
 ```bash
-MONGODB_URI=mongodb://127.0.0.1:27017/?replicaSet=rs0
+MONGODB_URI=mongodb://127.0.0.1:27027/?replicaSet=rs0
 DB_NAME=study
 APP_MODE=local
 PORT=4321
@@ -99,28 +88,33 @@ TZ_NAME=Asia/Manila
 
 ### 1.3 Back up and test it
 
-The app does this for you with `node campus/study.ts backup`. These are the same steps by hand, in case the app is broken:
+The app does this for you with `./study backup`. These are the same steps by hand, in case the app is broken:
 
 ```bash
-LOCAL="mongodb://127.0.0.1:27017/?replicaSet=rs0"
-FILE="backups/study-$(date +%F).gz"
+LOCAL="mongodb://127.0.0.1:27027/?replicaSet=rs0"
+FILE="backups/by-hand-$(date +%F).gz"
 
-mongodump --uri="$LOCAL" --db=study --archive="$FILE" --gzip
+tools/mongodb-tools/bin/mongodump --uri="$LOCAL" --db=study --archive="$FILE" --gzip
 
 # Restore into a scratch database. This does not touch your real one
-mongorestore --uri="$LOCAL" --archive="$FILE" --gzip \
-  --nsFrom='study.*' --nsTo='study_restore_test.*' --drop
-
-# The two lists must match
-for db in study study_restore_test; do
-  mongosh "$LOCAL" --quiet --eval "
-    const d = db.getSiblingDB('$db');
-    d.getCollectionNames().sort().forEach(c => print(c, d.getCollection(c).countDocuments()))"
-  echo ---
-done
+tools/mongodb-tools/bin/mongorestore --uri="$LOCAL" --archive="$FILE" --gzip \
+  --nsInclude='study.*' --nsFrom='study.*' --nsTo='study_restore_test.*' --drop
 ```
 
-Copy the newest file to a place outside your Mac, such as iCloud Drive. Copy backup files only. Never put MongoDB's live data folder in iCloud or Dropbox, because syncing can corrupt it.
+Both commands print the number of documents in every collection. The two lists must match, with 0 failures.
+
+The app also copies each backup to `road-to-architect-backups` in iCloud Drive. Set `BACKUP_COPY_DIR` in `campus/.env` to use another place. Copy backup files only. Never put MongoDB's live data folder in iCloud or Dropbox, because syncing can corrupt it.
+
+### 1.4 Start again on a new Mac
+
+1. Get this folder and `campus/` back from their git repositories or from Time Machine.
+2. Install Node 26 with `nvm install 26`, and run `npm ci` in `campus/`.
+3. Do step 1.1, and copy `campus/.env.example` to `campus/.env`.
+4. Put the newest backup back. If there is none on this Mac, it takes the copy from iCloud Drive:
+
+```bash
+./study restore --replace
+```
 
 ---
 
@@ -142,13 +136,13 @@ read -rs "ATLAS?Paste the Atlas address: "; echo
 6. Move your data:
 
 ```bash
-node campus/study.ts move --to "$ATLAS"
+./study move --to "$ATLAS"
 ```
 
 It backs up, copies, compares every collection, and switches only if everything matches. By hand, the copy step is:
 
 ```bash
-mongorestore --uri="$ATLAS" --archive="$FILE" --gzip --nsInclude='study.*'
+tools/mongodb-tools/bin/mongorestore --uri="$ATLAS" --archive="$FILE" --gzip --nsInclude='study.*'
 ```
 
 7. Open the app on your Mac. It should show the same grades and calendar as before, now from Atlas. Use it like this for a few days before Part 3.
@@ -165,7 +159,7 @@ The app needs these settings on every host:
 | --------------------- | ----------------------------------------- | ------ |
 | `MONGODB_URI`         | The Atlas address                         | Yes    |
 | `SESSION_SECRET`      | A long random value                       | Yes    |
-| `OWNER_PASSWORD_HASH` | From `node campus/study.ts hash-password` | Yes    |
+| `OWNER_PASSWORD_HASH` | From `./study hash-password`              | Yes    |
 | `APP_MODE`            | `cloud`                                   | No     |
 | `DB_NAME`             | `study`                                   | No     |
 | `TZ_NAME`             | `Asia/Manila`                             | No     |
@@ -204,7 +198,7 @@ gcloud services enable run.googleapis.com cloudbuild.googleapis.com \
 # Secrets
 printf '%s' "$ATLAS" | gcloud secrets create mongodb-uri --data-file=-
 openssl rand -hex 32 | tr -d '\n' | gcloud secrets create session-secret --data-file=-
-node campus/study.ts hash-password | tr -d '\n' | gcloud secrets create owner-password-hash --data-file=-
+./study hash-password | tr -d '\n' | gcloud secrets create owner-password-hash --data-file=-
 
 # An identity for the app that can read these three secrets and nothing else
 gcloud iam service-accounts create study-run
@@ -331,7 +325,7 @@ If you use AWS's free plan, the account closes after 6 months or when the credit
 - [ ] Your grades, cards and calendar match your Mac
 - [ ] You mark a busy day on your phone and see it in `/today` in Claude Code
 - [ ] You restart or redeploy the app, and nothing is lost
-- [ ] `node campus/study.ts backup` still saves a tested copy on your Mac
+- [ ] `./study backup` still saves a tested copy on your Mac
 - [ ] Budget alerts are on
 - [ ] No secret is in git: run `git -C campus grep -n "mongodb+srv://"` and find nothing
 
@@ -342,7 +336,7 @@ If you use AWS's free plan, the account closes after 6 months or when the credit
 **Back to your Mac:**
 
 ```bash
-node campus/study.ts move --to "mongodb://127.0.0.1:27017/?replicaSet=rs0"
+./study move --to "mongodb://127.0.0.1:27027/?replicaSet=rs0"
 ```
 
 Then set `APP_MODE=local` and delete the online app. Only one database may be live at a time.
@@ -353,6 +347,6 @@ Then set `APP_MODE=local` and delete the online app. Only one database may be li
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Can't connect to Atlas                                  | Is your current address allowed in Network Access? Is the cluster paused? Are special characters in the password URL-encoded? |
 | The app refuses to start and says the database is empty | The address or `DB_NAME` is wrong. Don't run the setup command. Fix the setting                                               |
-| "Transaction numbers are only allowed on a replica set" | The local MongoDB has no replica set. Repeat step 1.1                                                                         |
+| "Transaction numbers are only allowed on a replica set" | The local MongoDB has no replica set. Run `./study db start`, which repairs that                                              |
 | Works on your Mac, not on Cloud Run                     | Read the logs in the Cloud Run page. The usual cause is listening on `127.0.0.1` or ignoring `PORT`                           |
 | You deleted something by mistake                        | Stop using the app, then restore yesterday's backup into a scratch database and copy back only what you need                  |

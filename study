@@ -1,0 +1,40 @@
+#!/bin/sh
+# Runs the course tools with Node 26, whatever `node` is on your PATH.
+# Your default Node stays the one your work projects need.
+ROOT=$(cd "$(dirname "$0")" && pwd)
+NODE=$(ls -d "$HOME"/.nvm/versions/node/v26.*/bin/node 2>/dev/null | sort -V | tail -1)
+if [ -z "$NODE" ]; then
+	echo "The course needs Node 26. Install it with: nvm install 26"
+	[ "$1" = status ] && exit 0
+	exit 1
+fi
+PATH="$(dirname "$NODE"):$PATH"
+export PATH
+case "$1" in
+	node)
+		shift
+		exec "$NODE" "$@"
+		;;
+	test)
+		shift
+		cd "$ROOT/campus" || exit 1
+		[ $# -eq 0 ] && set -- 'test/*.test.ts'
+		exec "$NODE" --test "$@"
+		;;
+	typecheck)
+		shift
+		TSC="$ROOT/campus/node_modules/.bin/tsc"
+		TYPES="$ROOT/campus/node_modules/@types"
+		if [ "$1" = -p ]; then
+			# A lab with its own tsconfig.json keeps its own rules
+			exec "$TSC" --noEmit --typeRoots "$TYPES" "$@"
+		elif [ $# -gt 0 ]; then
+			exec "$TSC" --ignoreConfig --noEmit --strict --target esnext --module nodenext --types node --typeRoots "$TYPES" --erasableSyntaxOnly --allowImportingTsExtensions --skipLibCheck "$@"
+		fi
+		cd "$ROOT/campus" || exit 1
+		"$TSC" --noEmit && exec "$TSC" --noEmit -p tsconfig.browser.json
+		;;
+	*)
+		exec "$NODE" "$ROOT/campus/study.ts" "$@"
+		;;
+esac
