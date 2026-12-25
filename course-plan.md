@@ -1,6 +1,6 @@
 # Course plan
 
-**Status: waiting for your approval.** Written on 25 December 2026, after the first two sittings of the placement test.
+**Status: approved on 25 December 2026.** Written after the first two sittings of the placement test. curriculum.json has every topic, and `./study work` shows every date as it is now.
 
 ## Where you start
 

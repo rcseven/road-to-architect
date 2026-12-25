@@ -1,0 +1,854 @@
+{
+	"note": "The whole course: tracks, modules and topics. \"order\" is the order I study the modules in, and \"parked\" says why a module waits. Hours are estimates.",
+	"tracks": [
+		{
+			"id": 1,
+			"name": "Linux and server security",
+			"modules": [
+				{
+					"id": "linux-basics",
+					"name": "Linux basics",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "linux.files", "title": "Filesystem and paths", "hours": 2, "target": 3},
+						{"id": "linux.permissions", "title": "Users, groups and permissions", "hours": 3, "target": 4, "needs": ["linux.files"]},
+						{"id": "linux.text", "title": "Pipes and text tools", "hours": 3, "target": 3, "needs": ["linux.files"]},
+						{"id": "linux.processes", "title": "Processes and signals", "hours": 2.5, "target": 4, "needs": ["linux.files"]},
+						{"id": "linux.ssh", "title": "SSH and keys", "hours": 2.5, "target": 4, "needs": ["linux.permissions"]},
+						{"id": "linux.packages", "title": "Packages and updates", "hours": 1.5, "target": 3, "needs": ["linux.permissions"]},
+						{"id": "linux.systemd", "title": "systemd services", "hours": 3, "target": 4, "needs": ["linux.processes"]},
+						{"id": "linux.logs", "title": "Logs and journalctl", "hours": 2, "target": 4, "needs": ["linux.systemd"]},
+						{"id": "linux.bash", "title": "Bash scripts that fail safely", "hours": 4, "target": 4, "needs": ["linux.text"]}
+					]
+				},
+				{
+					"id": "linux-middle",
+					"name": "Running a server",
+					"stage": "intermediate",
+					"topics": [
+						{"id": "linux.storage", "title": "Disks, LVM and full filesystems", "hours": 4, "target": 4, "needs": ["linux.files"]},
+						{"id": "linux.network-tools", "title": "ip, ss, dig and tcpdump", "hours": 3.5, "target": 4, "needs": ["net.tcp", "net.dns"]},
+						{"id": "linux.firewall", "title": "Firewalls", "hours": 3.5, "target": 4, "needs": ["linux.network-tools"]},
+						{"id": "linux.timers", "title": "Timers and cron", "hours": 1.5, "target": 3, "needs": ["linux.systemd"]},
+						{"id": "linux.triage", "title": "Performance triage in the first five minutes", "hours": 5, "target": 4, "needs": ["linux.processes", "linux.logs"]},
+						{"id": "linux.containers", "title": "Namespaces and cgroups: how Docker really works", "hours": 5, "target": 4, "needs": ["linux.processes", "linux.network-tools"]},
+						{"id": "linux.sshd", "title": "A safe SSH server", "hours": 2.5, "target": 4, "needs": ["linux.ssh", "linux.firewall"]},
+						{"id": "linux.recovery", "title": "Repairing a server that does not start", "hours": 4, "target": 4, "needs": ["linux.storage", "linux.systemd"]}
+					]
+				},
+				{
+					"id": "linux-advanced",
+					"name": "Hardening and incidents",
+					"stage": "advanced",
+					"topics": [
+						{"id": "linux.hardening", "title": "CIS hardening", "hours": 5, "target": 5, "needs": ["linux.sshd"]},
+						{"id": "linux.mac", "title": "AppArmor and SELinux", "hours": 4, "target": 4, "needs": ["linux.permissions"]},
+						{"id": "linux.auditd", "title": "auditd", "hours": 3.5, "target": 4, "needs": ["linux.logs"]},
+						{"id": "linux.capabilities", "title": "Capabilities", "hours": 3, "target": 4, "needs": ["linux.containers"]},
+						{"id": "linux.strace", "title": "strace", "hours": 3, "target": 4, "needs": ["linux.triage"]},
+						{"id": "linux.ebpf", "title": "eBPF", "hours": 3, "target": 3, "needs": ["linux.strace"]},
+						{"id": "linux.tuning", "title": "Kernel settings that matter", "hours": 3, "target": 3, "needs": ["linux.triage"]},
+						{"id": "linux.backup", "title": "Server backup and restore", "hours": 3.5, "target": 4, "needs": ["linux.storage"]},
+						{"id": "linux.incident", "title": "Incident response on a server", "hours": 5, "target": 5, "needs": ["linux.auditd", "linux.triage"]}
+					]
+				}
+			]
+		},
+		{
+			"id": 2,
+			"name": "Networking",
+			"modules": [
+				{
+					"id": "net-basics",
+					"name": "What happens when I open a page",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "net.overview", "title": "The whole path, from URL to page", "hours": 1.5, "target": 4},
+						{"id": "net.ip", "title": "IP addresses, subnets and routing at home", "hours": 3, "target": 4},
+						{"id": "net.ports", "title": "Ports, sockets and listening addresses", "hours": 2, "target": 4, "needs": ["net.ip"]},
+						{"id": "net.tcp", "title": "TCP: connections, order and loss", "hours": 3, "target": 4, "needs": ["net.ports"]},
+						{"id": "net.dns", "title": "DNS", "hours": 2.5, "target": 4, "needs": ["net.ip"]},
+						{"id": "net.tls", "title": "TLS: what it protects, and what it does not", "hours": 3, "target": 4, "needs": ["net.tcp"]},
+						{"id": "net.nat", "title": "NAT, private networks and port forwarding", "hours": 2, "target": 3, "needs": ["net.ip"]},
+						{"id": "net.http", "title": "HTTP headers, cookies and status codes", "hours": 2.5, "target": 4, "needs": ["net.tcp"]},
+						{"id": "net.cors", "title": "CORS and the same-origin rule", "hours": 1.5, "target": 4, "needs": ["net.http"]}
+					]
+				},
+				{
+					"id": "net-middle",
+					"name": "Traffic between systems",
+					"stage": "intermediate",
+					"topics": [
+						{"id": "net.certificates", "title": "Certificates and trust chains", "hours": 3, "target": 4, "needs": ["net.tls"]},
+						{"id": "net.http-versions", "title": "HTTP/1.1, HTTP/2 and HTTP/3", "hours": 3, "target": 3, "needs": ["net.http", "net.tls"]},
+						{"id": "net.api-styles", "title": "REST, GraphQL, gRPC and WebSocket", "hours": 4, "target": 5, "needs": ["net.http-versions"]},
+						{"id": "net.proxies", "title": "Reverse proxies, 502 and 504", "hours": 3.5, "target": 4, "needs": ["net.http"]},
+						{"id": "net.load-balancing", "title": "Load balancing at layer 4 and layer 7", "hours": 4.5, "target": 5, "needs": ["net.proxies"]},
+						{"id": "net.cdn", "title": "CDN and HTTP caching", "hours": 3, "target": 4, "needs": ["net.http", "design.cache"]},
+						{"id": "net.vpn", "title": "VPN and private access", "hours": 3, "target": 4, "needs": ["net.nat", "net.tls"]},
+						{"id": "net.capture", "title": "Reading a packet capture", "hours": 4, "target": 4, "needs": ["net.tls", "net.dns"]},
+						{"id": "net.balancer-project", "title": "Build a small load balancer in Node", "hours": 4, "target": 5, "needs": ["net.load-balancing", "node.streams"]}
+					]
+				},
+				{
+					"id": "net-advanced",
+					"name": "Advanced networking",
+					"stage": "advanced",
+					"topics": [
+						{"id": "net.mtls", "title": "Mutual TLS", "hours": 3.5, "target": 4, "needs": ["net.certificates"]},
+						{"id": "net.zero-trust", "title": "Zero trust", "hours": 4, "target": 5, "needs": ["net.mtls", "net.vpn"]},
+						{"id": "net.rate-limits", "title": "Rate limiting and DDoS", "hours": 4, "target": 5, "needs": ["net.load-balancing"]},
+						{"id": "net.routing", "title": "Routing and BGP basics", "hours": 4, "target": 3, "needs": ["net.ip"]},
+						{"id": "net.deep-capture", "title": "Packet analysis of an attack", "hours": 4, "target": 4, "needs": ["net.capture"]},
+						{"id": "net.video", "title": "RTSP and WebRTC", "hours": 3, "target": 4, "needs": ["net.nat"]}
+					]
+				},
+				{
+					"id": "net-cloud",
+					"name": "Cloud networks",
+					"stage": "advanced",
+					"parked": "Needs a cloud account",
+					"topics": [
+						{"id": "net.cloud", "title": "Cloud network design", "hours": 5, "target": 4, "needs": ["net.nat"]}
+					]
+				}
+			]
+		},
+		{
+			"id": 3,
+			"name": "System design",
+			"modules": [
+				{
+					"id": "design-small",
+					"name": "Small systems",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "design.coupling", "title": "Coupling and cohesion", "hours": 1.5, "target": 4},
+						{"id": "design.solid", "title": "SOLID, and when to ignore it", "hours": 1.5, "target": 3, "needs": ["design.coupling"]},
+						{"id": "design.modular", "title": "A modular monolith, and who owns which data", "hours": 2.5, "target": 4, "needs": ["design.coupling"]},
+						{"id": "design.api", "title": "API design", "hours": 2.5, "target": 4},
+						{"id": "design.idempotency", "title": "Safe retries and idempotency", "hours": 2.5, "target": 4, "needs": ["design.api", "node.races"]},
+						{"id": "design.background", "title": "Slow work in the background", "hours": 2, "target": 4, "needs": ["design.idempotency"]},
+						{"id": "design.auth", "title": "Login with sessions and tokens", "hours": 2.5, "target": 4, "needs": ["design.api"]},
+						{"id": "design.choose-db", "title": "Choosing a database", "hours": 2, "target": 5, "needs": ["sql.tables"]},
+						{"id": "design.estimate", "title": "Load estimates in your head", "hours": 2, "target": 4}
+					]
+				},
+				{
+					"id": "design-medium",
+					"name": "Medium systems",
+					"stage": "intermediate",
+					"topics": [
+						{"id": "design.cache", "title": "Caching, and what goes stale", "hours": 4, "target": 5, "needs": ["design.estimate"]},
+						{"id": "design.queues", "title": "Queues, and what happens after a crash", "hours": 4, "target": 5, "needs": ["design.background"]},
+						{"id": "design.outbox", "title": "Keeping two systems in agreement", "hours": 3, "target": 4, "needs": ["design.queues", "sql.transactions"]},
+						{"id": "design.replication", "title": "Replication and reading old data", "hours": 3.5, "target": 4, "needs": ["sql.transactions"]},
+						{"id": "design.slo", "title": "SLOs: how good is good enough", "hours": 2.5, "target": 4, "needs": ["design.estimate"]},
+						{"id": "design.capacity", "title": "Capacity and cost estimates", "hours": 3.5, "target": 5, "needs": ["design.estimate"]},
+						{"id": "design.testing", "title": "Testing strategy for a system", "hours": 2.5, "target": 4, "needs": ["node.testing"]},
+						{"id": "design.scaling", "title": "Scaling out, state and load balancing", "hours": 3.5, "target": 5, "needs": ["design.cache"]},
+						{"id": "design.technology", "title": "Choosing a technology, with a decision record", "hours": 2.5, "target": 5, "needs": ["design.capacity"]},
+						{"id": "design.realtime", "title": "Live updates: polling, events or WebSocket", "hours": 3, "target": 4, "needs": ["node.streams"]},
+						{"id": "design.hazard-medium", "title": "The hazard-alert system, medium size", "hours": 4, "target": 5, "needs": ["design.scaling"]}
+					]
+				},
+				{
+					"id": "design-large",
+					"name": "Selected large-system topics",
+					"stage": "advanced",
+					"topics": [
+						{"id": "design.partitioning", "title": "Partitioning and hot keys", "hours": 3.5, "target": 4, "needs": ["design.replication"]},
+						{"id": "design.consistency", "title": "Consistency and consensus", "hours": 4, "target": 4, "needs": ["design.replication"]},
+						{"id": "design.recovery", "title": "Disaster recovery and multi-region", "hours": 3, "target": 4, "needs": ["design.replication"]},
+						{"id": "design.microservices", "title": "Microservices, and what they cost", "hours": 2.5, "target": 5, "needs": ["design.outbox"]}
+					]
+				},
+				{
+					"id": "design-large-cut",
+					"name": "More large-system topics",
+					"stage": "advanced",
+					"parked": "Cut for the Security lead role",
+					"topics": [
+						{"id": "design.sagas", "title": "Sagas and event-driven design", "hours": 5, "target": 4, "needs": ["design.outbox"]},
+						{"id": "design.migrations", "title": "Moving a live system to a new design", "hours": 4, "target": 4, "needs": ["design.microservices"]}
+					]
+				}
+			]
+		},
+		{
+			"id": 4,
+			"name": "Cloud",
+			"modules": [
+				{
+					"id": "cloud-basics",
+					"name": "Cloud basics on AWS",
+					"stage": "fundamentals",
+					"parked": "Needs a cloud account",
+					"topics": [
+						{"id": "cloud.model", "title": "Shared responsibility, regions and billing", "hours": 4, "target": 4},
+						{"id": "cloud.iam", "title": "IAM", "hours": 5, "target": 5, "needs": ["cloud.model"]},
+						{"id": "cloud.compute", "title": "Compute", "hours": 5, "target": 4, "needs": ["cloud.iam"]},
+						{"id": "cloud.storage", "title": "Storage", "hours": 4, "target": 4, "needs": ["cloud.iam"]},
+						{"id": "cloud.network", "title": "Networks", "hours": 7, "target": 4, "needs": ["cloud.compute"]}
+					]
+				},
+				{
+					"id": "cloud-middle",
+					"name": "Building on AWS",
+					"stage": "intermediate",
+					"parked": "Needs a cloud account",
+					"topics": [
+						{"id": "cloud.app-online", "title": "Put my course app online", "hours": 5, "target": 4, "needs": ["cloud.iam"]},
+						{"id": "cloud.databases", "title": "Managed databases", "hours": 6, "target": 4, "needs": ["cloud.network"]},
+						{"id": "cloud.scaling", "title": "Autoscaling and load balancers", "hours": 6, "target": 4, "needs": ["cloud.network"]},
+						{"id": "cloud.serverless", "title": "Serverless", "hours": 6, "target": 4, "needs": ["cloud.iam"]},
+						{"id": "cloud.containers", "title": "Containers in the cloud", "hours": 6, "target": 4, "needs": ["cloud.network"]},
+						{"id": "cloud.terraform", "title": "Terraform", "hours": 8, "target": 4, "needs": ["cloud.network"]},
+						{"id": "cloud.exam", "title": "AWS Solutions Architect Associate", "hours": 8, "target": 4, "needs": ["cloud.databases", "cloud.scaling"]}
+					]
+				},
+				{
+					"id": "cloud-advanced",
+					"name": "Cloud at company size",
+					"stage": "advanced",
+					"parked": "Needs a cloud account",
+					"topics": [
+						{"id": "cloud.accounts", "title": "Multi-account setup", "hours": 7, "target": 4, "needs": ["cloud.terraform"]},
+						{"id": "cloud.recovery", "title": "Disaster recovery in the cloud", "hours": 7, "target": 5, "needs": ["cloud.databases"]},
+						{"id": "cloud.costs", "title": "Cost control", "hours": 6, "target": 5, "needs": ["cloud.scaling"]},
+						{"id": "cloud.security", "title": "Cloud security services", "hours": 8, "target": 4, "needs": ["cloud.iam"]},
+						{"id": "cloud.azure-google", "title": "The same small system on Azure and Google Cloud", "hours": 7, "target": 3, "needs": ["cloud.terraform"]}
+					]
+				}
+			]
+		},
+		{
+			"id": 5,
+			"name": "ML and computer vision",
+			"modules": [
+				{
+					"id": "ml-basics",
+					"name": "ML basics on the Mac",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "ml.regression", "title": "Regression, and learning from an error", "hours": 3, "target": 3},
+						{"id": "ml.classification", "title": "Classification", "hours": 2.5, "target": 3, "needs": ["ml.regression"]},
+						{"id": "ml.splits", "title": "Training, validation and test data", "hours": 2, "target": 4, "needs": ["ml.regression"]},
+						{"id": "ml.overfitting", "title": "Overfitting", "hours": 2, "target": 4, "needs": ["ml.splits"]},
+						{"id": "ml.metrics", "title": "Precision, recall and the cost of a mistake", "hours": 3, "target": 5, "needs": ["ml.classification"]},
+						{"id": "ml.backprop", "title": "Backpropagation from scratch", "hours": 4.5, "target": 3, "needs": ["ml.regression"]},
+						{"id": "ml.tiny-gpt", "title": "A tiny GPT", "hours": 3, "target": 3, "needs": ["ml.backprop", "llm.attention"]}
+					]
+				},
+				{
+					"id": "ml-vision",
+					"name": "Computer vision",
+					"stage": "intermediate",
+					"parked": "Needs an NVIDIA GPU",
+					"topics": [
+						{"id": "ml.pytorch", "title": "PyTorch", "hours": 6, "target": 3, "needs": ["ml.backprop"]},
+						{"id": "ml.cnn", "title": "CNNs and transfer learning", "hours": 7, "target": 3, "needs": ["ml.pytorch"]},
+						{"id": "ml.labelling", "title": "Labelling, and OpenCV", "hours": 6, "target": 3, "needs": ["ml.splits"]},
+						{"id": "ml.detection", "title": "Detection: IoU, NMS and mAP", "hours": 8, "target": 4, "needs": ["ml.cnn", "ml.metrics"]},
+						{"id": "ml.yolo", "title": "Training YOLO, and its licence", "hours": 10, "target": 4, "needs": ["ml.detection"]},
+						{"id": "ml.cuda", "title": "CUDA and VRAM", "hours": 5, "target": 3, "needs": ["ml.pytorch"]}
+					]
+				},
+				{
+					"id": "ml-advanced",
+					"name": "Vision in production",
+					"stage": "advanced",
+					"parked": "Needs an NVIDIA GPU",
+					"topics": [
+						{"id": "ml.transformers", "title": "Vision transformers and segmentation", "hours": 9, "target": 3, "needs": ["ml.cnn"]},
+						{"id": "ml.tracking", "title": "Tracking and error analysis", "hours": 8, "target": 4, "needs": ["ml.yolo"]},
+						{"id": "ml.optimise", "title": "Quantization, ONNX and TensorRT", "hours": 9, "target": 3, "needs": ["ml.yolo"]},
+						{"id": "ml.streams", "title": "Many video streams at once", "hours": 9, "target": 4, "needs": ["ml.optimise"]},
+						{"id": "ml.mlops", "title": "Drift and MLOps", "hours": 8, "target": 4, "needs": ["ml.yolo"]}
+					]
+				}
+			]
+		},
+		{
+			"id": 6,
+			"name": "DevOps",
+			"modules": [
+				{
+					"id": "ops-basics",
+					"name": "From commit to container",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "ops.git", "title": "Git in depth", "hours": 5, "target": 4},
+						{"id": "ops.docker", "title": "Docker in depth", "hours": 7, "target": 4, "needs": ["linux.containers"]},
+						{"id": "ops.compose", "title": "Several containers together", "hours": 3, "target": 4, "needs": ["ops.docker"]},
+						{"id": "ops.ci", "title": "CI pipelines", "hours": 6, "target": 4, "needs": ["ops.git", "node.testing"]},
+						{"id": "ops.cd", "title": "Deploying, and rolling back", "hours": 4, "target": 4, "needs": ["ops.ci"]}
+					]
+				},
+				{
+					"id": "ops-middle",
+					"name": "Running it for real",
+					"stage": "intermediate",
+					"topics": [
+						{"id": "ops.kubernetes", "title": "Kubernetes basics", "hours": 8, "target": 4, "needs": ["ops.docker", "net.load-balancing"]},
+						{"id": "ops.kubernetes-app", "title": "My project on Kubernetes", "hours": 6, "target": 4, "needs": ["ops.kubernetes"]},
+						{"id": "ops.iac", "title": "Infrastructure as code, on my own machine", "hours": 6, "target": 4, "needs": ["ops.cd"]},
+						{"id": "ops.metrics", "title": "Metrics", "hours": 5, "target": 4, "needs": ["design.slo"]},
+						{"id": "ops.logs", "title": "Central logs", "hours": 4, "target": 4, "needs": ["node.logging"]},
+						{"id": "ops.traces", "title": "Traces", "hours": 4, "target": 4, "needs": ["node.logging"]},
+						{"id": "ops.alerts", "title": "Alerts and runbooks", "hours": 4, "target": 5, "needs": ["ops.metrics"]},
+						{"id": "ops.supply-chain", "title": "Supply chain security", "hours": 10, "target": 5, "needs": ["ops.ci", "sec.dependencies"]}
+					]
+				},
+				{
+					"id": "ops-cut",
+					"name": "Advanced DevOps",
+					"stage": "advanced",
+					"parked": "Cut for the Security lead role",
+					"topics": [
+						{"id": "ops.gitops", "title": "GitOps", "hours": 6, "target": 4, "needs": ["ops.kubernetes-app"]},
+						{"id": "ops.sre", "title": "SRE practice and error budgets", "hours": 8, "target": 4, "needs": ["ops.alerts"]}
+					]
+				}
+			]
+		},
+		{
+			"id": 7,
+			"name": "Security",
+			"modules": [
+				{
+					"id": "sec-basics",
+					"name": "Thinking like an attacker",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "sec.threat-model", "title": "Threat modelling", "hours": 3.5, "target": 5, "needs": ["net.overview"]},
+						{"id": "sec.owasp", "title": "OWASP Top 10", "hours": 4, "target": 4, "needs": ["net.http"]},
+						{"id": "sec.authz", "title": "Authentication and authorization", "hours": 3, "target": 5, "needs": ["design.auth"]},
+						{"id": "sec.crypto", "title": "Hashing, encryption and signatures", "hours": 4, "target": 4},
+						{"id": "sec.passwords", "title": "Storing passwords", "hours": 1.5, "target": 4, "needs": ["sec.crypto"]},
+						{"id": "sec.app-login", "title": "Review the login of my course app", "hours": 3, "target": 5, "needs": ["sec.authz", "sec.passwords"]}
+					]
+				},
+				{
+					"id": "sec-middle",
+					"name": "Attacking and defending web apps",
+					"stage": "intermediate",
+					"topics": [
+						{"id": "sec.sessions", "title": "Session attacks and defences", "hours": 3, "target": 4, "needs": ["sec.authz"]},
+						{"id": "sec.oauth", "title": "OAuth and OIDC", "hours": 5, "target": 4, "needs": ["sec.sessions"]},
+						{"id": "sec.jwt", "title": "JWT, and how it goes wrong", "hours": 3, "target": 4, "needs": ["sec.crypto"]},
+						{"id": "sec.injection", "title": "Injection labs", "hours": 4, "target": 4, "needs": ["sec.owasp", "sql.where"]},
+						{"id": "sec.web-attacks", "title": "XSS, CSRF and SSRF labs", "hours": 6, "target": 4, "needs": ["sec.owasp", "net.cors"]},
+						{"id": "sec.access-control", "title": "Broken access control labs", "hours": 4, "target": 4, "needs": ["sec.authz"]},
+						{"id": "sec.secrets", "title": "Secrets", "hours": 2.5, "target": 4, "needs": ["sec.crypto"]},
+						{"id": "sec.containers", "title": "Container security", "hours": 4, "target": 4, "needs": ["linux.containers"]},
+						{"id": "sec.dependencies", "title": "Dependencies and known holes", "hours": 2.5, "target": 4, "needs": ["node.npm"]},
+						{"id": "sec.attack-report", "title": "Attack my own project and write the report", "hours": 5, "target": 5, "needs": ["sec.web-attacks", "sec.threat-model"]}
+					]
+				},
+				{
+					"id": "sec-advanced",
+					"name": "Security architecture",
+					"stage": "advanced",
+					"topics": [
+						{"id": "sec.detection", "title": "Detection and alerts", "hours": 5, "target": 4, "needs": ["linux.auditd"]},
+						{"id": "sec.incident", "title": "Security incident response", "hours": 5, "target": 5, "needs": ["linux.incident"]},
+						{"id": "sec.architecture", "title": "Security architecture", "hours": 7, "target": 5, "needs": ["net.zero-trust", "sec.threat-model"]},
+						{"id": "sec.privacy", "title": "Data Privacy Act and CCTV", "hours": 5, "target": 4},
+						{"id": "sec.governance", "title": "Policies, risk and audits", "hours": 4, "target": 4, "needs": ["sec.privacy"]},
+						{"id": "sec.review", "title": "Security review of the whole project", "hours": 5, "target": 5, "needs": ["sec.architecture"]}
+					]
+				},
+				{
+					"id": "sec-cloud",
+					"name": "Cloud security",
+					"stage": "intermediate",
+					"parked": "Needs a cloud account",
+					"topics": [
+						{"id": "sec.cloud", "title": "Cloud security basics", "hours": 5, "target": 4, "needs": ["sec.authz"]}
+					]
+				}
+			]
+		},
+		{
+			"id": 8,
+			"name": "LLMs, agents and local AI",
+			"modules": [
+				{
+					"id": "llm-basics",
+					"name": "How a language model works",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "llm.tokens", "title": "Tokens, and a tiny tokenizer", "hours": 3, "target": 4},
+						{"id": "llm.embeddings", "title": "Embeddings", "hours": 2.5, "target": 4, "needs": ["llm.tokens"]},
+						{"id": "llm.attention", "title": "Attention, parameters and the KV cache", "hours": 4, "target": 3, "needs": ["llm.embeddings"]},
+						{"id": "llm.sampling", "title": "Temperature, top-p, and why models make things up", "hours": 2.5, "target": 4, "needs": ["llm.tokens"]},
+						{"id": "llm.training", "title": "Training, fine-tuning and inference", "hours": 2.5, "target": 3, "needs": ["llm.attention"]},
+						{"id": "llm.prompting", "title": "Prompts and structured output", "hours": 3, "target": 4, "needs": ["llm.sampling"]},
+						{"id": "llm.tools", "title": "Tool calling", "hours": 3, "target": 4, "needs": ["llm.prompting"]},
+						{"id": "llm.local", "title": "Local models: formats and quantization", "hours": 4, "target": 4, "needs": ["llm.attention"]},
+						{"id": "llm.memory-sizing", "title": "Which model fits on which machine", "hours": 3.5, "target": 5, "needs": ["llm.local"]},
+						{"id": "llm.cost", "title": "Cost per request", "hours": 2, "target": 4, "needs": ["llm.tokens"]}
+					]
+				},
+				{
+					"id": "agents",
+					"name": "Building agents",
+					"stage": "intermediate",
+					"topics": [
+						{"id": "agent.loop", "title": "An agent loop in 100 lines", "hours": 5, "target": 4, "needs": ["llm.tools"]},
+						{"id": "agent.evals", "title": "Evals", "hours": 5.5, "target": 5, "needs": ["agent.loop"]},
+						{"id": "agent.context", "title": "Context engineering and memory", "hours": 4, "target": 4, "needs": ["agent.loop"]},
+						{"id": "agent.rag", "title": "Finding knowledge: RAG, search or a long context", "hours": 5, "target": 5, "needs": ["llm.embeddings", "agent.context"]},
+						{"id": "agent.mcp", "title": "MCP: write a server", "hours": 4, "target": 4, "needs": ["agent.loop"]},
+						{"id": "agent.extend", "title": "Skills, hooks and subagents", "hours": 2.5, "target": 4, "needs": ["agent.mcp"]},
+						{"id": "agent.guardrails", "title": "Guardrails and human approval", "hours": 4, "target": 5, "needs": ["agent.loop", "sec.owasp"]},
+						{"id": "agent.attack", "title": "Attack my own agent", "hours": 4, "target": 5, "needs": ["agent.guardrails"]},
+						{"id": "agent.tracing", "title": "Tracing an agent", "hours": 2.5, "target": 4, "needs": ["agent.loop"]},
+						{"id": "agent.hazard", "title": "The hazard-alert assistant, on a local model", "hours": 5, "target": 5, "needs": ["agent.evals", "agent.guardrails", "agent.rag"]}
+					]
+				},
+				{
+					"id": "agents-paid",
+					"name": "The Claude API and larger agents",
+					"stage": "advanced",
+					"parked": "Needs paid API credits",
+					"topics": [
+						{"id": "agent.api", "title": "The Claude API: caching, batching, limits", "hours": 5, "target": 4, "needs": ["agent.loop"]},
+						{"id": "agent.compare", "title": "Claude and a local model on the same evals", "hours": 4, "target": 5, "needs": ["agent.evals"]},
+						{"id": "agent.orchestration", "title": "Several agents together, and when one is better", "hours": 8, "target": 5, "needs": ["agent.evals"]},
+						{"id": "agent.long-running", "title": "Agents that run for hours", "hours": 5, "target": 4, "needs": ["agent.tracing"]},
+						{"id": "agent.governance", "title": "AI policy and model choice for a company", "hours": 4, "target": 5, "needs": ["agent.evals"]}
+					]
+				},
+				{
+					"id": "llm-gpu",
+					"name": "Serving and tuning on NVIDIA",
+					"stage": "advanced",
+					"parked": "Needs an NVIDIA GPU",
+					"topics": [
+						{"id": "llm.serving", "title": "Serving many users with vLLM", "hours": 6, "target": 4, "needs": ["llm.memory-sizing"]},
+						{"id": "llm.lora", "title": "Fine-tuning with LoRA", "hours": 6, "target": 3, "needs": ["llm.training"]},
+						{"id": "llm.hardware", "title": "Buy, rent or API: servers for 50 people", "hours": 5, "target": 5, "needs": ["llm.memory-sizing"]}
+					]
+				}
+			]
+		},
+		{
+			"id": 9,
+			"name": "Technical leadership",
+			"modules": [
+				{
+					"id": "lead-basics",
+					"name": "Explaining decisions",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "lead.memo", "title": "A one-page decision memo", "hours": 3, "target": 4},
+						{"id": "lead.estimates", "title": "Estimating and prioritising", "hours": 3, "target": 4, "needs": ["lead.memo"]},
+						{"id": "lead.reviews", "title": "Useful code and design reviews", "hours": 3, "target": 4}
+					]
+				},
+				{
+					"id": "lead-middle",
+					"name": "Choosing and planning",
+					"stage": "intermediate",
+					"topics": [
+						{"id": "lead.build-buy", "title": "Build or buy, and the total cost", "hours": 4, "target": 5, "needs": ["lead.memo"]},
+						{"id": "lead.vendors", "title": "Vendors and licences", "hours": 3, "target": 4, "needs": ["lead.build-buy"]},
+						{"id": "lead.risk", "title": "A risk register", "hours": 3, "target": 4, "needs": ["lead.memo"]},
+						{"id": "lead.policies", "title": "IT policies, access and continuity", "hours": 5, "target": 4, "needs": ["lead.risk"]}
+					]
+				},
+				{
+					"id": "lead-advanced",
+					"name": "Leading a department",
+					"stage": "advanced",
+					"topics": [
+						{"id": "lead.strategy", "title": "Strategy, roadmap and budget", "hours": 6, "target": 5, "needs": ["lead.build-buy"]},
+						{"id": "lead.hiring", "title": "Hiring and team structure", "hours": 4, "target": 4, "needs": ["lead.reviews"]},
+						{"id": "lead.incidents", "title": "Incident command", "hours": 4, "target": 5, "needs": ["sec.incident"]},
+						{"id": "lead.plan", "title": "A 12-month plan for a company of 50", "hours": 6, "target": 5, "needs": ["lead.strategy", "lead.policies"]}
+					]
+				}
+			]
+		},
+		{
+			"id": 10,
+			"name": "Interview preparation",
+			"modules": [
+				{
+					"id": "interview-basics",
+					"name": "Interview basics",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "int.cv", "title": "CV, LinkedIn and GitHub", "hours": 2.5, "target": 4},
+						{"id": "int.arrays", "title": "Coding patterns: arrays and hash maps", "hours": 2.5, "target": 3},
+						{"id": "int.two-pointers", "title": "Coding patterns: two pointers and sliding window", "hours": 2.5, "target": 3, "needs": ["int.arrays"]},
+						{"id": "int.stacks", "title": "Coding patterns: stacks, queues and intervals", "hours": 2.5, "target": 3, "needs": ["int.arrays"]},
+						{"id": "int.star", "title": "Stories in STAR format", "hours": 2, "target": 4},
+						{"id": "int.design-answer", "title": "How to structure a system design answer", "hours": 2, "target": 4},
+						{"id": "int.portfolio", "title": "A portfolio piece from my own project", "hours": 2, "target": 4, "needs": ["int.cv"]}
+					]
+				},
+				{
+					"id": "interview-practice",
+					"name": "Interview practice",
+					"stage": "intermediate",
+					"topics": [
+						{"id": "int.trees", "title": "Coding patterns: trees and graphs", "hours": 5, "target": 3, "needs": ["int.stacks"]},
+						{"id": "int.live-coding", "title": "Live coding in TypeScript, Node, React and SQL", "hours": 7, "target": 4, "needs": ["int.two-pointers"]},
+						{"id": "int.unfamiliar", "title": "Reading and debugging unfamiliar code", "hours": 5, "target": 4, "needs": ["node.async-errors"]},
+						{"id": "int.take-home", "title": "Take-home projects", "hours": 4, "target": 4, "needs": ["int.portfolio"]},
+						{"id": "int.design-medium", "title": "Medium system design rounds", "hours": 7, "target": 4, "needs": ["int.design-answer"]},
+						{"id": "int.with-ai", "title": "Rounds with AI tools, and without", "hours": 4, "target": 4, "needs": ["int.live-coding"]},
+						{"id": "int.companies", "title": "How a company really interviews", "hours": 3, "target": 3, "needs": ["int.cv"]}
+					]
+				},
+				{
+					"id": "interview-senior",
+					"name": "Senior interviews",
+					"stage": "advanced",
+					"topics": [
+						{"id": "int.design-senior", "title": "Senior and architect system design", "hours": 8, "target": 5, "needs": ["int.design-medium"]},
+						{"id": "int.security-rounds", "title": "Security and DevOps scenarios", "hours": 7, "target": 5, "needs": ["sec.web-attacks"]},
+						{"id": "int.leadership", "title": "Leadership questions", "hours": 5, "target": 4, "needs": ["int.star"]},
+						{"id": "int.salary", "title": "Salary, relocation and offers", "hours": 4, "target": 4, "needs": ["int.companies"]},
+						{"id": "int.full-loop", "title": "A full four-round mock loop", "hours": 6, "target": 5, "needs": ["int.design-senior"]}
+					]
+				}
+			]
+		},
+		{
+			"id": 11,
+			"name": "Node.js and TypeScript in depth",
+			"modules": [
+				{
+					"id": "node-runtime",
+					"name": "How Node runs code",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "node.call-stack", "title": "Call stack and heap", "hours": 1.5, "target": 3},
+						{"id": "node.event-loop", "title": "The event loop", "hours": 2.5, "target": 4, "needs": ["node.call-stack"]},
+						{"id": "node.microtasks", "title": "Promises, microtasks and timers", "hours": 2.5, "target": 4, "needs": ["node.event-loop"]},
+						{"id": "node.async-errors", "title": "Errors in async code", "hours": 2, "target": 4, "needs": ["node.microtasks"]},
+						{"id": "node.closures", "title": "Closures", "hours": 1.5, "target": 3, "needs": ["node.call-stack"]},
+						{"id": "node.races", "title": "What can change while your code waits", "hours": 3, "target": 4, "needs": ["node.microtasks"]},
+						{"id": "node.prototypes", "title": "Prototypes and this", "hours": 1.5, "target": 2, "needs": ["node.closures"]},
+						{"id": "node.modules", "title": "ESM and CommonJS", "hours": 1.5, "target": 3},
+						{"id": "node.npm", "title": "npm, lockfiles and checking a package", "hours": 1.5, "target": 3, "needs": ["node.modules"]}
+					]
+				},
+				{
+					"id": "ts-basics",
+					"name": "TypeScript",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "ts.types", "title": "Types and strict mode", "hours": 2, "target": 3},
+						{"id": "ts.narrowing", "title": "Narrowing, unions and unknown", "hours": 2, "target": 3, "needs": ["ts.types"]},
+						{"id": "ts.generics", "title": "Generics", "hours": 2, "target": 3, "needs": ["ts.narrowing"]},
+						{"id": "ts.validation", "title": "Checking data where it enters", "hours": 2, "target": 4, "needs": ["ts.narrowing"]}
+					]
+				},
+				{
+					"id": "node-inside",
+					"name": "Inside Node",
+					"stage": "intermediate",
+					"topics": [
+						{"id": "node.libuv", "title": "libuv, the thread pool and what never uses it", "hours": 3, "target": 4, "needs": ["node.event-loop"]},
+						{"id": "node.request-path", "title": "One HTTP request, from socket to response", "hours": 2.5, "target": 4, "needs": ["node.libuv"]},
+						{"id": "node.buffers", "title": "Buffers and encodings", "hours": 1.5, "target": 3},
+						{"id": "node.streams", "title": "Streams and backpressure", "hours": 4, "target": 4, "needs": ["node.buffers", "node.async-errors"]},
+						{"id": "node.workers", "title": "Worker threads, cluster and child processes", "hours": 3, "target": 4, "needs": ["node.libuv"]}
+					]
+				},
+				{
+					"id": "node-production",
+					"name": "Node services in production",
+					"stage": "intermediate",
+					"topics": [
+						{"id": "node.structure", "title": "Project structure and configuration", "hours": 2.5, "target": 4, "needs": ["node.modules", "design.coupling"]},
+						{"id": "node.errors", "title": "Error handling for a whole service", "hours": 2.5, "target": 4, "needs": ["node.async-errors"]},
+						{"id": "node.testing", "title": "Tests at the right level", "hours": 4, "target": 4, "needs": ["node.structure"]},
+						{"id": "node.logging", "title": "Structured logs and request IDs", "hours": 2, "target": 3, "needs": ["node.structure"]},
+						{"id": "node.timeouts", "title": "Timeouts, cancellation and retries", "hours": 3, "target": 4, "needs": ["node.races"]},
+						{"id": "node.security", "title": "Node security: input, secrets, dependencies", "hours": 3, "target": 4, "needs": ["ts.validation", "node.npm"]},
+						{"id": "node.takeover", "title": "Review and improve my own course app", "hours": 4, "target": 5, "needs": ["node.testing"]}
+					]
+				},
+				{
+					"id": "node-advanced",
+					"name": "Selected advanced Node",
+					"stage": "advanced",
+					"topics": [
+						{"id": "node.cpu-profile", "title": "CPU profiling and event loop lag", "hours": 3.5, "target": 4, "needs": ["node.request-path"]},
+						{"id": "node.memory", "title": "Garbage collection and memory leaks", "hours": 4.5, "target": 4, "needs": ["node.streams"]},
+						{"id": "node.shutdown", "title": "Graceful shutdown", "hours": 2, "target": 4, "needs": ["node.errors"]},
+						{"id": "node.context", "title": "AsyncLocalStorage", "hours": 1.5, "target": 3, "needs": ["node.logging"]},
+						{"id": "node.when-not", "title": "When not to use Node", "hours": 1.5, "target": 5, "needs": ["node.cpu-profile"]}
+					]
+				},
+				{
+					"id": "node-advanced-cut",
+					"name": "More advanced TypeScript",
+					"stage": "advanced",
+					"parked": "Cut for the Security lead role",
+					"topics": [
+						{"id": "ts.advanced", "title": "Conditional, mapped and template types", "hours": 4, "target": 3, "needs": ["ts.generics"]},
+						{"id": "node.monorepo", "title": "Monorepos", "hours": 3, "target": 3, "needs": ["node.structure"]}
+					]
+				}
+			]
+		},
+		{
+			"id": 12,
+			"name": "Databases and SQL",
+			"modules": [
+				{
+					"id": "sql-basics",
+					"name": "SQL from zero",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "sql.tables", "title": "Tables, rows, columns and keys", "hours": 1.5, "target": 3},
+						{"id": "sql.select", "title": "SELECT and choosing columns", "hours": 1, "target": 3, "needs": ["sql.tables"]},
+						{"id": "sql.where", "title": "WHERE, ORDER BY and LIMIT", "hours": 1.5, "target": 3, "needs": ["sql.select"]},
+						{"id": "sql.null", "title": "NULL and its surprises", "hours": 1, "target": 3, "needs": ["sql.where"]},
+						{"id": "sql.inner-join", "title": "Inner joins", "hours": 2.5, "target": 4, "needs": ["sql.where"]},
+						{"id": "sql.left-join", "title": "LEFT JOIN and missing rows", "hours": 2, "target": 4, "needs": ["sql.inner-join", "sql.null"]},
+						{"id": "sql.group-by", "title": "GROUP BY, HAVING and aggregates", "hours": 2.5, "target": 4, "needs": ["sql.left-join"]},
+						{"id": "sql.subqueries", "title": "Subqueries, EXISTS and set operations", "hours": 2.5, "target": 3, "needs": ["sql.group-by"]}
+					]
+				},
+				{
+					"id": "sql-design",
+					"name": "Relational design",
+					"stage": "fundamentals",
+					"topics": [
+						{"id": "sql.constraints", "title": "Constraints that protect the data", "hours": 2, "target": 4, "needs": ["sql.tables"]},
+						{"id": "sql.types", "title": "Data types, money and time zones", "hours": 1.5, "target": 3, "needs": ["sql.tables"]},
+						{"id": "sql.many-to-many", "title": "One-to-many and many-to-many", "hours": 1.5, "target": 4, "needs": ["sql.inner-join"]},
+						{"id": "sql.normalization", "title": "Normalization: 1NF, 2NF, 3NF, BCNF", "hours": 3, "target": 4, "needs": ["sql.constraints"]},
+						{"id": "sql.design", "title": "From requirements to an entity diagram", "hours": 3, "target": 5, "needs": ["sql.normalization"]}
+					]
+				},
+				{
+					"id": "sql-speed",
+					"name": "Indexes and slow queries",
+					"stage": "intermediate",
+					"topics": [
+						{"id": "sql.indexes", "title": "How a B-tree index works", "hours": 3, "target": 4, "needs": ["sql.inner-join"]},
+						{"id": "sql.composite", "title": "Composite, partial and covering indexes", "hours": 3, "target": 4, "needs": ["sql.indexes"]},
+						{"id": "sql.explain", "title": "Reading EXPLAIN ANALYZE", "hours": 4, "target": 4, "needs": ["sql.indexes"]},
+						{"id": "sql.windows", "title": "Window functions", "hours": 2.5, "target": 3, "needs": ["sql.group-by"]},
+						{"id": "sql.ctes", "title": "CTEs and recursion", "hours": 2, "target": 3, "needs": ["sql.subqueries"]},
+						{"id": "sql.n-plus-one", "title": "N+1 queries, and ORM or SQL", "hours": 2, "target": 4, "needs": ["sql.explain"]}
+					]
+				},
+				{
+					"id": "sql-transactions",
+					"name": "Transactions and safe changes",
+					"stage": "intermediate",
+					"topics": [
+						{"id": "sql.transactions", "title": "Transactions and ACID", "hours": 2.5, "target": 4, "needs": ["sql.constraints"]},
+						{"id": "sql.isolation", "title": "Isolation levels and lost updates", "hours": 3.5, "target": 4, "needs": ["sql.transactions", "node.races"]},
+						{"id": "sql.locks", "title": "Locks and deadlocks", "hours": 3, "target": 4, "needs": ["sql.isolation"]},
+						{"id": "sql.migrations", "title": "Changing a busy table without downtime", "hours": 3, "target": 4, "needs": ["sql.locks"]},
+						{"id": "sql.pools", "title": "Connection pools", "hours": 2, "target": 4, "needs": ["sql.transactions"]},
+						{"id": "sql.denormalize", "title": "When to denormalize, and JSONB", "hours": 2, "target": 5, "needs": ["sql.normalization"]},
+						{"id": "sql.redesign", "title": "Redesign my course app in PostgreSQL", "hours": 5, "target": 5, "needs": ["sql.design", "sql.explain"]}
+					]
+				},
+				{
+					"id": "db-production",
+					"name": "Databases in production, MongoDB and PostgreSQL",
+					"stage": "advanced",
+					"topics": [
+						{"id": "db.backup", "title": "Backups and timed restore tests", "hours": 3, "target": 4, "needs": ["sql.transactions"]},
+						{"id": "db.users", "title": "Least-privilege users and row security", "hours": 2.5, "target": 4, "needs": ["sql.constraints"]},
+						{"id": "db.incidents", "title": "Incident practice: locks, disk, slow queries", "hours": 3.5, "target": 4, "needs": ["sql.locks", "sql.explain"]},
+						{"id": "db.mvcc", "title": "MVCC and vacuum", "hours": 2.5, "target": 3, "needs": ["sql.isolation"]},
+						{"id": "db.replication", "title": "Replication and point-in-time recovery", "hours": 3, "target": 4, "needs": ["db.backup"]},
+						{"id": "db.tenants", "title": "Multi-tenant design", "hours": 2.5, "target": 5, "needs": ["db.users"]}
+					]
+				},
+				{
+					"id": "db-advanced-cut",
+					"name": "More database topics",
+					"stage": "advanced",
+					"parked": "Cut for the Security lead role",
+					"topics": [
+						{"id": "db.storage", "title": "B-tree and LSM storage", "hours": 3, "target": 3, "needs": ["sql.indexes"]},
+						{"id": "db.sharding", "title": "Partitioning and sharding", "hours": 4, "target": 4, "needs": ["db.replication"]},
+						{"id": "db.analytics", "title": "Analytics databases", "hours": 3, "target": 3, "needs": ["sql.windows"]},
+						{"id": "db.vectors", "title": "Vector search", "hours": 2.5, "target": 3, "needs": ["sql.indexes"]}
+					]
+				}
+			]
+		}
+	],
+	"order": [
+		"node-runtime",
+		"ts-basics",
+		"sql-basics",
+		"sql-design",
+		"design-small",
+		"interview-basics",
+		"lead-basics",
+		"node-inside",
+		"node-production",
+		"sql-speed",
+		"sql-transactions",
+		"design-medium",
+		"interview-practice",
+		"net-basics",
+		"net-middle",
+		"linux-basics",
+		"linux-middle",
+		"sec-basics",
+		"sec-middle",
+		"lead-middle",
+		"llm-basics",
+		"ops-basics",
+		"ops-middle",
+		"agents",
+		"ml-basics",
+		"linux-advanced",
+		"net-advanced",
+		"sec-advanced",
+		"interview-senior",
+		"lead-advanced",
+		"node-advanced",
+		"db-production",
+		"design-large",
+		"node-advanced-cut",
+		"design-large-cut",
+		"db-advanced-cut",
+		"ops-cut",
+		"cloud-basics",
+		"cloud-middle",
+		"cloud-advanced",
+		"net-cloud",
+		"sec-cloud",
+		"agents-paid",
+		"llm-gpu",
+		"ml-vision",
+		"ml-advanced"
+	],
+	"terms": [
+		{
+			"term": 1,
+			"startsOn": "2027-01-04",
+			"weeks": 12,
+			"subjects": [
+				{"key": "node", "name": "Node, TypeScript and system design", "role": "main", "units": 3},
+				{"key": "sql", "name": "Database design and SQL", "role": "side", "units": 1},
+				{"key": "interview", "name": "Interview preparation", "role": "interview", "units": 1}
+			],
+			"holidays": [
+				{"date": "2027-02-06", "name": "Chinese New Year"},
+				{"date": "2027-03-10", "name": "Eid'l Fitr, not proclaimed yet"},
+				{"date": "2027-03-25", "name": "Maundy Thursday"},
+				{"date": "2027-03-26", "name": "Good Friday"},
+				{"date": "2027-03-27", "name": "Black Saturday"}
+			],
+			"plan": [
+				{
+					"week": 1,
+					"mon": {"title": "How code runs: call stack, heap and event loop", "topics": ["node.call-stack", "node.event-loop"]},
+					"tue": {"title": "Workshop: predict the order, then prove it", "topics": ["node.event-loop"]},
+					"wed": {"title": "Tables, keys and your first SELECT", "topics": ["sql.tables", "sql.select"]},
+					"thu": {"title": "CV check, and one timed coding problem without a grade", "topics": ["int.cv"]},
+					"quiz": {"title": "Node quiz 1: how code runs", "kind": "quiz", "work": [{"id": "t1-node-quiz-1", "part": "quiz", "title": "Node quiz 1: how code runs"}]},
+					"lab": {"title": "Node lab 1: predict the order, then block the event loop", "kind": "lab", "work": [{"id": "t1-node-lab-1", "part": "lab", "title": "Node lab 1: predict the order, then block the event loop"}]}
+				},
+				{
+					"week": 2,
+					"mon": {"title": "Promises, microtasks and timers", "topics": ["node.microtasks"]},
+					"tue": {"title": "Workshop: errors in async code", "topics": ["node.async-errors"]},
+					"wed": {"title": "WHERE, ORDER BY and NULL", "topics": ["sql.where", "sql.null"]},
+					"thu": {"title": "Timed coding 1: arrays and hash maps", "kind": "quiz", "work": [{"id": "t1-interview-coding-1", "part": "quiz", "title": "Timed coding 1: arrays and hash maps"}], "topics": ["int.arrays"]},
+					"quiz": {"title": "Node quiz 2: promises and async errors", "kind": "quiz", "work": [{"id": "t1-node-quiz-2", "part": "quiz", "title": "Node quiz 2: promises and async errors"}]},
+					"lab": {"title": "Node lab 2: repair a program that loses errors", "kind": "lab", "work": [{"id": "t1-node-lab-2", "part": "lab", "title": "Node lab 2: repair a program that loses errors"}]}
+				},
+				{
+					"week": 3,
+					"mon": {"title": "Closures", "topics": ["node.closures"]},
+					"tue": {"title": "Workshop: what can change while your code waits", "topics": ["node.races"]},
+					"wed": {"title": "Inner joins, with SQL quiz 1", "topics": ["sql.inner-join"], "work": [{"id": "t1-sql-quiz-1", "part": "quiz", "title": "SQL quiz 1"}]},
+					"thu": {"title": "How to structure a system design answer", "topics": ["int.design-answer"]},
+					"quiz": {"title": "Node quiz 3: closures and races", "kind": "quiz", "work": [{"id": "t1-node-quiz-3", "part": "quiz", "title": "Node quiz 3: closures and races"}]},
+					"lab": {"title": "Node lab 3: cause a double booking, then prevent it", "kind": "lab", "work": [{"id": "t1-node-lab-3", "part": "lab", "title": "Node lab 3: cause a double booking, then prevent it"}]}
+				},
+				{
+					"week": 4,
+					"mon": {"title": "Prototypes and this", "topics": ["node.prototypes"], "optional": true},
+					"tue": {"title": "Modules, npm and lockfiles", "topics": ["node.modules", "node.npm"]},
+					"wed": {"title": "SQL lab 1: queries with joins", "kind": "lab", "topics": ["sql.inner-join"], "work": [{"id": "t1-sql-lab-1", "part": "lab", "title": "SQL lab 1: queries with joins"}]},
+					"thu": {"title": "Mock interview 1", "kind": "lab", "work": [{"id": "t1-interview-mock-1", "part": "lab", "title": "Mock interview 1"}]},
+					"quiz": {"title": "Node quiz 4: prototypes, modules and npm", "kind": "quiz", "work": [{"id": "t1-node-quiz-4", "part": "quiz", "title": "Node quiz 4: prototypes, modules and npm"}]},
+					"lab": {"title": "Node lab 4: build and test a small module", "kind": "lab", "work": [{"id": "t1-node-lab-4", "part": "lab", "title": "Node lab 4: build and test a small module"}]}
+				},
+				{
+					"week": 5,
+					"mon": {"title": "TypeScript: types and strict mode", "topics": ["ts.types"]},
+					"tue": {"title": "TypeScript: narrowing. Finish assignment 1", "topics": ["ts.narrowing"], "work": [{"id": "t1-node-assignment-1", "part": "assignment", "title": "Assignment 1: what happens when two requests arrive at once", "deadline": true}]},
+					"wed": {"title": "LEFT JOIN and GROUP BY, with SQL quiz 2", "topics": ["sql.left-join", "sql.group-by"], "work": [{"id": "t1-sql-quiz-2", "part": "quiz", "title": "SQL quiz 2"}]},
+					"thu": {"title": "Timed coding 2: two pointers", "kind": "quiz", "work": [{"id": "t1-interview-coding-2", "part": "quiz", "title": "Timed coding 2: two pointers"}], "topics": ["int.two-pointers"]},
+					"quiz": {"title": "Node quiz 5: TypeScript types and narrowing", "kind": "quiz", "work": [{"id": "t1-node-quiz-5", "part": "quiz", "title": "Node quiz 5: TypeScript types and narrowing"}]},
+					"lab": {"title": "Node lab 5: move a small API to strict TypeScript", "kind": "lab", "work": [{"id": "t1-node-lab-5", "part": "lab", "title": "Node lab 5: move a small API to strict TypeScript"}]}
+				},
+				{
+					"week": 6,
+					"mon": {"title": "Node midterm, written", "kind": "exam", "work": [{"id": "t1-node-midterm-written", "part": "midterm", "title": "Node midterm, written", "half": "written"}]},
+					"tue": {"title": "Review before the hands-on midterm"},
+					"wed": {"title": "SQL midterm", "kind": "exam", "work": [{"id": "t1-sql-midterm", "part": "midterm", "title": "SQL midterm"}]},
+					"thu": {"title": "Interview midterm", "kind": "exam", "work": [{"id": "t1-interview-midterm", "part": "midterm", "title": "Interview midterm"}]},
+					"exam": {"title": "Node midterm, hands-on", "kind": "exam", "work": [{"id": "t1-node-midterm-handson", "part": "midterm", "title": "Node midterm, hands-on", "half": "handson"}]}
+				},
+				{
+					"week": 7,
+					"mon": {"title": "TypeScript generics", "topics": ["ts.generics"]},
+					"tue": {"title": "Checking data where it enters", "topics": ["ts.validation"]},
+					"wed": {"title": "Constraints. Finish the SQL assignment", "topics": ["sql.constraints"], "work": [{"id": "t1-sql-assignment-1", "part": "assignment", "title": "SQL assignment: your clinic design as tables, with 8 queries", "deadline": true}]},
+					"thu": {"title": "Interview stories in STAR format", "topics": ["int.star"], "optional": true},
+					"quiz": {"title": "Node quiz 6: generics and validation", "kind": "quiz", "work": [{"id": "t1-node-quiz-6", "part": "quiz", "title": "Node quiz 6: generics and validation"}]},
+					"lab": {"title": "Node lab 6: protect an API that trusts its input", "kind": "lab", "work": [{"id": "t1-node-lab-6", "part": "lab", "title": "Node lab 6: protect an API that trusts its input"}]}
+				},
+				{
+					"week": 8,
+					"mon": {"title": "Coupling, and who owns which data inside one app", "topics": ["design.coupling", "design.modular"]},
+					"tue": {"title": "SOLID, and when to ignore it", "topics": ["design.solid"], "optional": true},
+					"wed": {"title": "SQL lab 2: let the database refuse a double booking", "kind": "lab", "topics": ["sql.constraints"], "work": [{"id": "t1-sql-lab-2", "part": "lab", "title": "SQL lab 2: let the database refuse a double booking"}]},
+					"thu": {"title": "Timed coding 3: stacks and intervals", "kind": "quiz", "work": [{"id": "t1-interview-coding-3", "part": "quiz", "title": "Timed coding 3: stacks and intervals"}], "topics": ["int.stacks"]},
+					"quiz": {"title": "Node quiz 7: coupling and ownership", "kind": "quiz", "work": [{"id": "t1-node-quiz-7", "part": "quiz", "title": "Node quiz 7: coupling and ownership"}]},
+					"lab": {"title": "Node lab 7: separate booking from billing", "kind": "lab", "work": [{"id": "t1-node-lab-7", "part": "lab", "title": "Node lab 7: separate booking from billing"}]}
+				},
+				{
+					"week": 9,
+					"mon": {"title": "API design and safe retries", "topics": ["design.api", "design.idempotency"]},
+					"tue": {"title": "Workshop: slow work in the background", "topics": ["design.background"]},
+					"wed": {"title": "Normalization, with SQL quiz 3", "topics": ["sql.normalization"], "work": [{"id": "t1-sql-quiz-3", "part": "quiz", "title": "SQL quiz 3"}]},
+					"thu": {"title": "Mock interview 2", "kind": "lab", "work": [{"id": "t1-interview-mock-2", "part": "lab", "title": "Mock interview 2"}]},
+					"quiz": {"title": "Node quiz 8: APIs and retries", "kind": "quiz", "work": [{"id": "t1-node-quiz-8", "part": "quiz", "title": "Node quiz 8: APIs and retries"}]},
+					"lab": {"title": "Node lab 8: a payment endpoint that survives retries and crashes", "kind": "lab", "work": [{"id": "t1-node-lab-8", "part": "lab", "title": "Node lab 8: a payment endpoint that survives retries and crashes"}]}
+				},
+				{
+					"week": 10,
+					"mon": {"title": "Login with sessions and tokens", "topics": ["design.auth"]},
+					"tue": {"title": "Choosing a database. Finish assignment 2", "topics": ["design.choose-db"], "work": [{"id": "t1-node-assignment-2", "part": "assignment", "title": "Assignment 2: one app or several services, a decision memo", "deadline": true}]},
+					"wed": {"title": "From requirements to an entity diagram", "topics": ["sql.design"]},
+					"thu": {"title": "Finish the CV or portfolio piece", "topics": ["int.portfolio"], "work": [{"id": "t1-interview-portfolio", "part": "assignment", "title": "CV or portfolio piece", "deadline": true}]},
+					"quiz": {"title": "Node quiz 9: login and choosing a database", "kind": "quiz", "work": [{"id": "t1-node-quiz-9", "part": "quiz", "title": "Node quiz 9: login and choosing a database"}]},
+					"lab": {"title": "Node lab 9: design a small system from a vague brief", "kind": "lab", "work": [{"id": "t1-node-lab-9", "part": "lab", "title": "Node lab 9: design a small system from a vague brief"}]}
+				},
+				{
+					"week": 11,
+					"mon": {"title": "Node final, written", "kind": "exam", "work": [{"id": "t1-node-final-written", "part": "final", "title": "Node final, written", "half": "written"}]},
+					"tue": {"title": "Review before the hands-on final"},
+					"wed": {"title": "SQL final", "kind": "exam", "work": [{"id": "t1-sql-final", "part": "final", "title": "SQL final"}]},
+					"thu": {"title": "Interview final: a full mock interview", "kind": "exam", "work": [{"id": "t1-interview-final", "part": "final", "title": "Interview final: a full mock interview", "half": "handson"}]},
+					"exam": {"title": "Node final, hands-on", "kind": "exam", "work": [{"id": "t1-node-final-handson", "part": "final", "title": "Node final, hands-on", "half": "handson"}]}
+				}
+			]
+		}
+	]
+}

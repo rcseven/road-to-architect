@@ -1,0 +1,109 @@
+{
+	"note": "Written by ./study export at the end of each session. The real data is in the database and its backups.",
+	"placements": [
+		{
+			"track": 12,
+			"name": "Databases and SQL",
+			"takenOn": "2026-12-25",
+			"score": "7 of 16 points",
+			"startAt": "SQL and relational design from zero. Nothing skipped."
+		},
+		{
+			"track": 2,
+			"name": "Networking",
+			"takenOn": "2026-12-25",
+			"score": "8 of 16 points",
+			"startAt": "First topic, in Term 3. Nothing skipped."
+		},
+		{
+			"track": 11,
+			"name": "Node.js and TypeScript in depth",
+			"takenOn": "2026-12-24",
+			"score": "0 of 4 points",
+			"startAt": "Fundamentals, from the first topic. Nothing skipped."
+		},
+		{
+			"track": 3,
+			"name": "System design",
+			"takenOn": "2026-12-24",
+			"score": "8.5 of 16 points",
+			"startAt": "Fundamentals. Caching can go straight to its lab later."
+		}
+	],
+	"terms": [
+		{
+			"id": "t1",
+			"term": 1,
+			"startsOn": "2027-01-04",
+			"endsOn": "2027-03-28",
+			"subjects": [
+				{
+					"key": "node",
+					"name": "Node, TypeScript and system design",
+					"role": "main",
+					"units": 3
+				},
+				{
+					"key": "sql",
+					"name": "Database design and SQL",
+					"role": "side",
+					"units": 1
+				},
+				{
+					"key": "interview",
+					"name": "Interview preparation",
+					"role": "interview",
+					"units": 1
+				}
+			],
+			"holidays": [
+				{
+					"date": "2027-02-06",
+					"name": "Chinese New Year"
+				},
+				{
+					"date": "2027-03-10",
+					"name": "Eid'l Fitr, not proclaimed yet"
+				},
+				{
+					"date": "2027-03-25",
+					"name": "Maundy Thursday"
+				},
+				{
+					"date": "2027-03-26",
+					"name": "Good Friday"
+				},
+				{
+					"date": "2027-03-27",
+					"name": "Black Saturday"
+				}
+			]
+		}
+	],
+	"topics": [
+		{
+			"id": "design.cache",
+			"title": "Caching, and what goes stale",
+			"level": 1,
+			"target": 5,
+			"assisted": false,
+			"redoOn": null,
+			"evidence": [
+				{
+					"at": "2026-12-25T01:09:01.600Z",
+					"level": 1,
+					"text": "Placement test, 24 December 2026: explained the basics of caching in own words. The lab still has to be passed."
+				}
+			]
+		}
+	],
+	"grades": [],
+	"handedIn": [],
+	"questions": [],
+	"sessions": [],
+	"attendance": [],
+	"busy": [],
+	"changes": [],
+	"cards": [],
+	"inbox": []
+}
