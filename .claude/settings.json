@@ -2,5 +2,22 @@
 	"$schema": "https://json.schemastore.org/claude-code-settings.json",
 	"permissions": {
 		"defaultMode": "acceptEdits"
+	},
+	"hooks": {
+		"SessionStart": [
+			{
+				"matcher": "startup|resume|clear|compact",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "\"$CLAUDE_PROJECT_DIR\"/study status",
+						"timeout": 15
+					}
+				]
+			}
+		]
+	},
+	"enabledPlugins": {
+		"caveman@caveman": false
 	}
 }
